@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みのべ 行事アーカイブ</title>
+</head>
+<body style="font-family:sans-serif;padding:24px;color:#5b6a6c">
+<p id="msg">読み込み中…</p>
+<script>
+// Apps Script の URL（…/exec）。画面の修正では変えなくてよい。
+const API = "https://script.google.com/macros/s/AKfycbyPZX6_EHVgPVGLof8bPqaiLi5PIN2HDCvYrtwYhZlFt2J3KgwC4-BV5skHaJHdaZo/exec";
+fetch(API, { method: "POST", body: JSON.stringify({ fn: "getPage" }) })
+  .then(r => r.json())
+  .then(j => {
+    if (!j.result) throw new Error(j.error || "画面を取得できませんでした");
+    const html = j.result.html.replace("/*__CONFIG__*/", "window.__API=" + JSON.stringify(API) + ";");
+    document.open(); document.write(html); document.close();
+  })
+  .catch(e => { document.getElementById("msg").textContent = "読み込めませんでした（" + e.message + "）。時間をおいて開き直してください。"; });
+</script>
+</body>
+</html>
